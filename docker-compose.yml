@@ -1,0 +1,45 @@
+services:
+  ros2_jazzy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ros2_jazzy:latest
+    container_name: ros2_jazzy_dev
+    hostname: ros2-jazzy
+    
+    # 保持容器運行
+    stdin_open: true
+    tty: true
+    
+    # 網路設定
+    network_mode: host
+    
+    # 環境變數
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=0
+    
+    # 掛載目錄
+    volumes:
+      # 工作空間
+      - ./src:/root/ros2_ws/src
+      # X11 socket for GUI
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # 保存bash歷史
+      - ./docker_data/bash_history:/root/.bash_history
+      # Git 配置（可選）
+      - ~/.gitconfig:/root/.gitconfig:ro
+    
+    # 設備權限（如果需要使用相機、雷達等硬體）
+    # devices:
+    #   - /dev/video0:/dev/video0
+    
+    # 特權模式（如果需要硬體訪問）
+    # privileged: true
+    
+    # 工作目錄
+    working_dir: /root/ros2_ws
+    
+    # 啟動命令
+    command: bash

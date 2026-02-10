@@ -1,0 +1,31 @@
+# Docker build 時忽略的文件
+
+# ROS2 build 產物
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+.gitignore
+
+# Docker
+docker_data/
+
+# OS
+.DS_Store
+Thumbs.db

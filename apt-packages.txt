@@ -1,0 +1,5 @@
+ros-jazzy-rqt
+ros-jazzy-rqt-common-plugins
+python3-pytest
+python3-pytest-cov
+
