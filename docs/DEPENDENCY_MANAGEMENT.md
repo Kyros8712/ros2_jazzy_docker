@@ -69,7 +69,7 @@
 
 #### 配置方式
 
-修改 [entrypoint.sh](file:///home/ros/.gemini/antigravity/ros2_test_ws/entrypoint.sh)：
+修改 [entrypoint.sh](entrypoint.sh)：
 
 ```bash
 #!/bin/bash

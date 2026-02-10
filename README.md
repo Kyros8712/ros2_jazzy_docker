@@ -39,7 +39,7 @@ xhost +localhost
 
 ### 一鍵啟動
 ```bash
-cd /home/ros/.gemini/antigravity/ros2_test_ws
+cd .
 
 # Build Docker image
 docker-compose build
@@ -57,7 +57,7 @@ docker-compose exec ros2_jazzy bash
 
 ### 1. 建立專案結構
 ```bash
-cd /home/ros/.gemini/antigravity/ros2_test_ws
+cd .
 
 # 查看文件結構
 tree -L 2
