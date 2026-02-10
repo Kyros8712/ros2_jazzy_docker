@@ -167,14 +167,21 @@ docker-compose exec ros2_jazzy bash
 pip3 install numpy pandas
 ```
 
-**方法 2：修改 Dockerfile**（永久）
-```dockerfile
-# 在 Dockerfile 中添加
-RUN pip3 install --no-cache-dir \
-    numpy \
-    pandas \
-    matplotlib
-```
+**方法 2：使用 `requirements.txt`**（推薦，永久）
+
+1. **編輯 `requirements.txt`**
+   ```text
+   numpy
+   pandas
+   matplotlib
+   ```
+
+2. **重新 build image**
+   ```bash
+   docker-compose build
+   docker-compose up -d
+   ```
+
 
 ---
 
