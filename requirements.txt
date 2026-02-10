@@ -1,0 +1,6 @@
+# Python 依賴套件清單
+# 每行一個套件名稱，例如：
+# numpy
+# pandas
+# matplotlib
+# opencv-python

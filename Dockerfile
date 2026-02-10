@@ -8,6 +8,8 @@ ENV WORKSPACE=/root/ros2_ws
 
 # 複製依賴清單
 COPY apt-packages.txt /tmp/apt-packages.txt
+COPY requirements.txt /tmp/requirements.txt
+
 
 # 更新並安裝系統依賴
 RUN apt-get update && \
@@ -27,6 +29,12 @@ RUN apt-get update && \
     # 清理快取
     rm -rf /var/lib/apt/lists/* && \
     apt-get clean
+
+# 安裝 Python 依賴
+RUN if [ -f /tmp/requirements.txt ]; then \
+        pip3 install --no-cache-dir -r /tmp/requirements.txt; \
+    fi
+
 
 
 # 安裝 ROS2 開發工具

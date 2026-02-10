@@ -139,49 +139,32 @@ exec "$@"
 
 ---
 
-### 方案 3：保持容器運行（簡單但有限制）
+### 方案 3：Python 依賴管理 (requirements.txt)
 
-避免 `docker compose down`，只使用 `restart`。
+與 `apt-packages.txt` 類似，你可以透過 `requirements.txt` 集中管理 Python 套件。
 
-#### 操作方式
+#### 操作步驟
 
-```bash
-# 停止容器（不刪除）
-docker compose stop
+1. **編輯 `requirements.txt`**
+   ```text
+   numpy
+   pandas
+   scipy
+   ```
 
-# 重啟容器（保留所有修改）
-docker compose start
-
-# 或直接重啟
-docker compose restart
-```
-
-#### 手動安裝依賴
-```bash
-# 進入容器
-docker compose exec ros2_jazzy bash
-
-# 安裝系統依賴
-apt update
-apt install -y ros-jazzy-navigation2
-
-# 或使用 rosdep
-cd /root/ros2_ws
-rosdep install --from-paths src --ignore-src -r -y
-```
+2. **重新 build image**
+   ```bash
+   docker compose build
+   docker compose up -d
+   ```
 
 #### 優點
-- ✅ 簡單直接
-- ✅ 無需重新 build
+- ✅ 遵循 Python 社群標準
+- ✅ 適合與非 ROS2 的 Python 程式庫整合
 
-#### 缺點
-- ⚠️ 容器刪除後所有修改丟失
-- ⚠️ 環境不可複製
-- ⚠️ 不適合團隊協作
+---
 
-#### 適用場景
-- 臨時測試
-- 個人學習環境
+### 方案 4：保持容器運行 (臨時方案)
 
 ---
 
